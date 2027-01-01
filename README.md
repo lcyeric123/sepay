@@ -6,6 +6,9 @@
 
 ---
 
+<p align="center"><a href="https://deploy.workers.cloudflare.com/?url=https://github.com/lcyeric123/sepay"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"></a></p>
+
+
 ## ✨ 功能
 
 - 🛒 **商戶版**：拍卡扣款、充值、發卡；強制扣款／充值要管理員密碼
