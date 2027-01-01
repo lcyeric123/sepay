@@ -2,6 +2,11 @@ name = "sepay"
 main = "worker.js"
 compatibility_date = "2026-01-01"
 
+[vars]
+TITLE = "sepay"
+STORAGE = "kv"
+USER = "[\"user1\",\"user2\"]"
+USERPASS = "{\"user1\":\"123456\",\"user2\":\"123456\"}"
 
 [[kv_namespaces]]
 binding = "LEDGER"
