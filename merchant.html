@@ -52,10 +52,7 @@ const j=await r.json();if(j.ok){document.getElementById('loginGate').style.displ
 <label>備註（可選）</label><input id="rechargeNote" placeholder="例如：微信充值">
 <div class="row"><button id="btnRecharge" class="primary">讀取並充值</button><button id="btnForceRecharge" disabled>強制充值</button></div>
 <div id="rechargeStatus" class="status muted"></div></div>
-<div class="card"><h2>本機賬本</h2>
-<div class="row"><button id="btnExport">匯出</button><button id="btnImport">匯入</button><button id="btnClear">清空</button></div>
-<div id="ledgerStatus" class="status muted"></div>
-<label>賬本預覽</label><textarea id="ledgerView" readonly></textarea></div>
+
 </div>
 <script>
 /* 管理员密码（仅强制扣款/强制充值使用，可修改） */
