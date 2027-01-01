@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.svg" width="120" alt="X logo"></p>
 
-<h1 align="center">X</h1>
+<h1 align="center">sepay</h1>
 
 <p align="center">NFC 拍卡餘額系統 · NTAG213 · 商戶扣款充值，用戶拍卡睇餘額</p>
 
