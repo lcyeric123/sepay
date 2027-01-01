@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.svg" width="120" alt="X logo"></p>
+<p align="center"><img src="logo.svg" width="120" alt="sepay logo"></p>
 
 <h1 align="center">sepay</h1>
 
@@ -16,7 +16,7 @@
 - 🔐 **密鑰簽名**：卡上面嘅簽名用商家密鑰計算，用戶自己改餘額過唔到驗證
 - 🧮 **密鑰計算器**：入帳號、餘額、序號、密鑰，計出簽名寫入卡
 - 💾 **儲存自己揀**：Cloudflare KV、D1，或者本地儲存
-- 🏷️ **名稱自己改**：頁面入面嘅 X 會換成你填嘅標題，sepay、乜乜 pay 都得
+- 🏷️ **名稱自己改**：標題填自己個名，sepay、乜乜 pay 都得
 
 ## 🚀 第一次使用
 
