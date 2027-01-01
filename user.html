@@ -59,5 +59,12 @@ $("btnRead").addEventListener("click",async()=>{
   }catch(e){s.textContent="讀取失敗："+e.message;s.className="status err"}
 });
 </script>
+<div class="card"><h2>本地搜索</h2><label>卡片賬號</label><input id="searchAcct"><button onclick="searchBal()">確認</button><p id="searchOut"></p></div>
+<script>
+async function searchBal(){const a=document.getElementById('searchAcct').value.trim();
+try{const r=await fetch('/api/ledger');const j=await r.json();
+document.getElementById('searchOut').textContent=j[a]?('餘額：'+j[a].b):'搵唔到呢個賬號';}
+catch(e){document.getElementById('searchOut').textContent='本地版唔支援，請用雲端版';}}
+</script>
 </body>
 </html>
