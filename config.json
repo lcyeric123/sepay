@@ -1,0 +1,6 @@
+{
+  "server": "https://lele-nfc.lele-93d.workers.dev",
+  "merchant": true,
+  "user": true,
+  "title": "sepay"
+}
