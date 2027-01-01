@@ -27,7 +27,7 @@ button:disabled{opacity:.4}
 <script>
 async function doLogin(){const u=document.getElementById('loginUser').value,p=document.getElementById('loginPass').value;
 const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:u,password:p})});
-const j=await r.json();if(j.ok){document.getElementById('loginGate').style.display='none';}else{document.getElementById('loginMsg').textContent='用戶或密碼唔啱';}}
+const j=await r.json();if(j.ok){document.getElementById('loginGate').remove();}else{document.getElementById('loginMsg').textContent='用戶或密碼唔啱';}}
 </script>
 
 <div class="wrap">
