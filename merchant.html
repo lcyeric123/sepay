@@ -116,13 +116,20 @@ async function nfcWriteText(text){
 /* 本机账本：localStorage 键名与读写 */
 const LS_KEY = "nfc_merchant_ledger_v1"; // 全局账本
 let __ledgerCache = {};
+let __storageMode = "kv";
 async function fetchLedger(){
-  try{ const r = await fetch("/api/ledger"); __ledgerCache = await r.json(); }catch{ __ledgerCache = {}; }
+  try{ const c = await (await fetch("/api/config")).json(); __storageMode = c.storage || "kv"; }catch{}
+  if(__storageMode === "ls"){
+    try{ __ledgerCache = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); }catch{ __ledgerCache = {}; }
+  }else{
+    try{ const r = await fetch("/api/ledger"); __ledgerCache = await r.json(); }catch{ __ledgerCache = {}; }
+  }
   return __ledgerCache;
 }
 function loadLedger(){ return __ledgerCache; }
 function saveLedger(ledger){
   __ledgerCache = ledger;
+  if(__storageMode === "ls"){ localStorage.setItem(LS_KEY, JSON.stringify(ledger)); return; }
   fetch("/api/ledger",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(ledger)});
 }
 function getAcct(ledger, a){
