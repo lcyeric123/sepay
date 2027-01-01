@@ -5,10 +5,11 @@
 <label>餘額 b</label><input id="b" type="number" placeholder="例如 100">
 <label>序號 n</label><input id="n" type="number" placeholder="例如 1">
 <label>密鑰 SECRET</label><input id="s" type="password" placeholder="商戶密鑰">
-<button onclick="calc()">計算簽名</button>
+<button onclick="gen()">隨機生成密鑰</button><button onclick="calc()">計算簽名</button>
 <div class="out" id="out">簽名會顯示喺呢度</div>
 <p style="opacity:.7">簽名 = SHA-256(帳號|餘額|序號|密鑰) 頭 16 位，寫入卡 JSON 嘅 k 欄位，NTAG213 容量夠用。</p></div>
 <script>
+function gen(){const a=new Uint8Array(24);crypto.getRandomValues(a);const k=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');document.getElementById('s').value=k;document.getElementById('out').textContent='新密鑰：'+k;}
 async function calc(){const a=document.getElementById('a').value,b=document.getElementById('b').value,n=document.getElementById('n').value,s=document.getElementById('s').value;
 const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a+'|'+b+'|'+n+'|'+s));
 const hex=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
