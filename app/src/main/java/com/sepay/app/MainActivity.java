@@ -5,6 +5,8 @@ package com.sepay.app;
 // 開卡／扣款／充值：先調 API 由伺服器生成要寫入卡的內容，拍卡寫入成功後再 commit。
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.graphics.Color;
 import android.nfc.NdefMessage;
 import android.nfc.NdefRecord;
@@ -64,6 +66,7 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
         root.addView(sub);
 
         serverField = field(root, "伺服器網址", BuildConfig.SERVER_URL, false);
+        button(root, "Chrome 模式開啟網站（只開此站）", v -> openInChrome());
         if (merchantMode) {
             userField = field(root, "用戶", "", false);
             passField = field(root, "密碼", "", true);
@@ -135,6 +138,23 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
         root.addView(b);
     }
 
+    // Chrome 內核不能打包入 APK；Web NFC 只有真 Chrome 有。
+    // 此掣用手機已安裝的 Chrome 開啟本網站，限制只開伺服器網址。
+    private void openInChrome() {
+        String url = server() + (merchantMode ? "/" : "/user");
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        intent.setPackage("com.android.chrome");
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception e2) {
+                setStatus("找不到 Chrome：" + e2.getMessage());
+            }
+        }
+    }
+
     private void setStatus(String text) {
         runOnUiThread(() -> status.setText(text));
     }
@@ -175,7 +195,12 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
                         while ((line = r.readLine()) != null) sb.append(line);
                     }
                 }
-                JSONObject result = new JSONObject(sb.toString());
+                String text = sb.toString();
+                if (!text.trim().startsWith("{")) {
+                    callback.done(null, "伺服器未部署新 worker.js，API 未生效，請先在 Cloudflare 重新部署");
+                    return;
+                }
+                JSONObject result = new JSONObject(text);
                 callback.done(result, null);
             } catch (Exception e) {
                 callback.done(null, e.getMessage());
