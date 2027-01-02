@@ -91,7 +91,7 @@ async function nfcReadOnce(timeoutMs=30000){
   await reader.scan();
   return new Promise((resolve, reject)=>{
     const t = setTimeout(()=>reject(new Error("读取超时")), timeoutMs);
-    reader.onreadingerror = ()=>{ clearTimeout(t); reject(new Error("读取失败")); };
+    reader.addEventListener("readingerror",()=>{clearTimeout(t);reject(new Error("讀取失敗"));}); reader.onreadingerror = ()=>{ clearTimeout(t); reject(new Error("读取失败")); };
     reader.onreading = (ev)=>{
       clearTimeout(t);
       try{
@@ -159,7 +159,7 @@ const S = {
 };
 function refreshLedgerView(){
   const ledger = loadLedger();
-  S.ledgerView.value = JSON.stringify(ledger, null, 2);
+  if(S.ledgerView) S.ledgerView.value = JSON.stringify(ledger, null, 2);
 }
 function showJSON(target, obj){ target.value = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2); }
 async function requireAdminPassword(purpose){
