@@ -103,6 +103,13 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
             }
 
             @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                if (failingUrl != null && failingUrl.startsWith("https://")) {
+                    view.postDelayed(() -> view.loadUrl(failingUrl), 2000);
+                }
+            }
+
+            @Override
             public void onPageFinished(WebView view, String pageUrl) {
                 view.evaluateJavascript(POLYFILL, null);
             }
@@ -144,6 +151,7 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
             }
         });
         setContentView(web);
+        web.clearCache(true);
         web.loadUrl(url);
 
         adapter = NfcAdapter.getDefaultAdapter(this);
