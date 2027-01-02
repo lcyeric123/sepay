@@ -188,12 +188,12 @@ public class MainActivity extends Activity implements NfcAdapter.ReaderCallback 
                 String text = pendingWriteText;
                 pendingWriteText = null;
                 writeTag(tag, text);
-                runOnUiThread(() -> web.evaluateJavascript("window.__nfcWriteDone&&window.__nfcWriteDone()", null));
+                runOnUiThread(() -> web.evaluateJavascript("window.__nfcWriteDone&&window.__nfcWriteDone();window.__nfcResolve&&window.__nfcResolve()", null));
             } else {
                 String text = readTag(tag);
                 String quoted = JSONObject.quote(text == null ? "" : text);
                 runOnUiThread(() -> web.evaluateJavascript(
-                        "window.__nfcTagRead&&window.__nfcTagRead(" + quoted + ")", null));
+                        "window.__nfcTagRead&&window.__nfcTagRead(" + quoted + ");window.__nfcResolve&&window.__nfcResolve(" + quoted + ")", null));
             }
         } catch (Exception e) {
             String quoted = JSONObject.quote("NFC 失敗：" + e.getMessage());
