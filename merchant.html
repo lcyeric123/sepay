@@ -86,6 +86,7 @@ function ensureNFC(){
   if(!("NDEFReader" in window)) throw new Error("此浏览器不支持 Web NFC（请用 Android Chrome 并开启 NFC）");
 }
 async function nfcReadOnce(timeoutMs=30000){
+  if(window.AndroidNFC){ return new Promise((resolve,reject)=>{ window.__nfcResolve=resolve; setTimeout(()=>reject(new Error("讀取超時，請貼卡")),timeoutMs); }); }
   ensureNFC();
   const reader = new NDEFReader();
   await reader.scan();
@@ -109,6 +110,7 @@ async function nfcReadOnce(timeoutMs=30000){
   });
 }
 async function nfcWriteText(text){
+  if(window.AndroidNFC){ window.AndroidNFC.write(text); return new Promise((resolve,reject)=>{ window.__nfcResolve=resolve; setTimeout(()=>reject(new Error("寫入超時，請貼卡")),30000); }); }
   ensureNFC();
   if (new Blob([text]).size > 120) {
     throw new Error("数据过大（超过 NTAG213 建议长度）");
@@ -428,6 +430,11 @@ window.addEventListener("load", async ()=>{
     S.ledgerStatus.textContent = "已清空账本。";
   });
 });
+</script>
+<script>
+window.__nfcResolve=null;
+window.__nfcRead=function(t){if(window.__nfcResolve){window.__nfcResolve(t);window.__nfcResolve=null;}};
+window.__nfcWritten=function(){if(window.__nfcResolve){window.__nfcResolve(true);window.__nfcResolve=null;}};
 </script>
 </body>
 </html>

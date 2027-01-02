@@ -66,5 +66,10 @@ try{const r=await fetch('/api/ledger');const j=await r.json();
 document.getElementById('searchOut').textContent=j[a]?('餘額：'+j[a].b):'搵唔到呢個賬號';}
 catch(e){document.getElementById('searchOut').textContent='本地版唔支援，請用雲端版';}}
 </script>
+<script>
+window.__nfcResolve=null;
+window.__nfcRead=function(t){if(window.__nfcResolve){window.__nfcResolve(t);window.__nfcResolve=null;}};
+window.__nfcWritten=function(){if(window.__nfcResolve){window.__nfcResolve(true);window.__nfcResolve=null;}};
+</script>
 </body>
 </html>
