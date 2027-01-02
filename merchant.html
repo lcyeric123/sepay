@@ -182,8 +182,7 @@ function evaluateReplay(card, known){
   if (card.n === known.n && card.b === known.b) {
     return { status: "ok", message: "与本机记录一致，为正常卡。" };
   }
-  // 其余视为“卡更新更近”（可能他处充值/扣款）
-  return { status: "newer", message: `卡片较新：卡(n=${card.n},b=${card.b}) ≥ 本机(n=${known.n},b=${known.b})，已同步账本。` };
+  return { status: "suspicious", message: `卡與賬本不一致：卡(n=${card.n},b=${card.b}) ≠ 賬本(n=${known.n},b=${known.b})，疑似偽造/篡改卡。` };
 }
 /* 事件 */
 window.addEventListener("load", async ()=>{
@@ -211,12 +210,7 @@ window.addEventListener("load", async ()=>{
       S.read.className = evalRes.status === "suspicious" ? "err" : (evalRes.status === "ok" ? "ok" : "muted");
       S.hint.textContent = evalRes.message;
       showJSON(S.tagJson, card);
-      // 无记录时也写入账本（仅标记，仍需强制操作）
-      if (!known) {
-        setAcct(ledger, card.a, card);
-        saveLedger(ledger);
-        refreshLedgerView();
-      }
+      // 未知卡唔寫入賬本，扣款/充值必須強制
     }catch(e){
       S.read.textContent = "读取失败：" + e.message;
       S.read.className = "err";

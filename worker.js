@@ -89,7 +89,7 @@ export default{async fetch(req,env){
   if(!known)return json({ok:false,error:"找不到此卡號"},404);
   return json({ok:true,account,balance:known.b,n:known.n});}
 
- const code=u.pathname.startsWith("/admin")?"7NQNTU8N":u.pathname.startsWith("/calc")?"YVA9MP38":u.pathname.startsWith("/user")?"HTQBTKFD":"FEQFRMHA";
+ const code=u.pathname.startsWith("/admin")?"7NQNTU8N":u.pathname.startsWith("/calc")?"YVA9MP38":u.pathname.startsWith("/user")?"HTQBTKFD":"NQ85SZ48";
  const r=await fetch("https://share.leleai.bond/f/"+code);
  const html=(await r.text()).split("X ").join(title+" ");
  return new Response(html,{headers:{"content-type":"text/html;charset=utf-8"}});
