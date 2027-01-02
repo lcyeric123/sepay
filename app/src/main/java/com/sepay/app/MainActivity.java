@@ -11,7 +11,7 @@ public class MainActivity extends Activity {
   protected void onCreate(Bundle b){ super.onCreate(b);
     web=new WebView(this); WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
     web.addJavascriptInterface(new Bridge(),"AndroidNFC");
-    web.loadUrl(BuildConfig.SERVER_URL); setContentView(web);
+    web.getSettings().setUserAgentString("Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"); web.loadUrl(BuildConfig.SERVER_URL); setContentView(web);
     adapter=NfcAdapter.getDefaultAdapter(this);
   }
   protected void onResume(){ super.onResume();
