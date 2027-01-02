@@ -59,7 +59,7 @@ $("btnRead").addEventListener("click",async()=>{
   }catch(e){s.textContent="讀取失敗："+e.message;s.className="status err"}
 });
 </script>
-<div class="card"><h2>本地搜索</h2><label>卡片賬號</label><input id="searchAcct"><button onclick="searchBal()">確認</button><p id="searchOut"></p></div>
+<div class="card"><h2>卡號搜索</h2><label>卡片賬號</label><input id="searchAcct"><button onclick="searchBal()">確認</button><p id="searchOut"></p></div>
 <script>
 async function searchBal(){const a=document.getElementById('searchAcct').value.trim();
 try{const r=await fetch('/api/ledger');const j=await r.json();
